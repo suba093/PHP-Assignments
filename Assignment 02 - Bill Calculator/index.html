@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocery Bill Calculation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            color: #333;
+        }
+        h1 {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .form-group {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        input[type="number"] {
+            width: 60px;
+            padding: 5px;
+            font-size: 16px;
+            margin-left: 5px;
+        }
+        button {
+            margin-top: 20px;
+            padding: 8px 15px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1># Grocery Bill Calculation</h1>
+
+    <form action="calculate.php" method="POST">
+        <div class="form-group">
+            <label>Biscuits (Rs50 each): <input type="number" name="biscuits" value="1" min="0"></label>
+        </div>
+        <div class="form-group">
+            <label>Noodles (Rs100 each): <input type="number" name="noodles" value="0" min="0"></label>
+        </div>
+        <div class="form-group">
+            <label>Bread (Rs40 each): <input type="number" name="bread" value="0" min="0"></label>
+        </div>
+        <div class="form-group">
+            <label>Milk (Rs60 each): <input type="number" name="milk" value="0" min="0"></label>
+        </div>
+        <div class="form-group">
+            <label>Eggs (Rs5 each): <input type="number" name="eggs" value="0" min="0"></label>
+        </div>
+        <div class="form-group">
+            <label>Dhal (Rs75 each kg): <input type="number" name="dhal" value="0" min="0" step="0.01"></label>
+        </div>
+        
+        <button type="submit">Calculate Bill</button>
+    </form>
+
+</body>
+</html>
