@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Invoice Form</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #f3f4f6;
+      color: #222;
+      font: 16px Arial, sans-serif;
+    }
+    main {
+      width: min(1050px, 100%);
+      margin: 20px auto;
+      padding: 28px;
+      background: #fff;
+      border: 1px solid #d1d5db;
+    }
+    h1 { margin: 0 0 24px; text-align: center; }
+    .shop-fields {
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr);
+      gap: 12px;
+      max-width: 600px;
+    }
+    .shop-fields label { align-self: center; }
+    input {
+      width: 100%;
+      min-width: 0;
+      padding: 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      font: inherit;
+    }
+    .items-form { margin-top: 40px; }
+    .item-row,
+    .column-headings {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .item-row { margin: 10px 0; }
+    .column-headings {
+      margin-bottom: 10px;
+      text-align: center;
+      font-weight: bold;
+    }
+    .buttons { display: flex; gap: 12px; margin-top: 20px; }
+    button {
+      padding: 9px 18px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      background: #f8fafc;
+      font: inherit;
+      cursor: pointer;
+    }
+    button[type="submit"] { background: #e8f0fe; }
+    @media (max-width: 650px) {
+      main { padding: 18px; }
+      .shop-fields { grid-template-columns: 1fr; gap: 6px; }
+      .items-form { overflow-x: auto; }
+      .item-row, .column-headings { min-width: 620px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Shop Invoice Details</h1>
+  <form method="post" action="validate.php">
+    <div class="shop-fields">
+      <label for="shop_name">Shop Name:</label>
+      <input id="shop_name" name="shop_name" required>
+      <label for="address">Address:</label>
+      <input id="address" name="address" required>
+      <label for="contact">Contact Number:</label>
+      <input id="contact" name="contact" type="tel" required>
+      <label for="email">Email Address:</label>
+      <input id="email" name="email" type="email" required>
+    </div>
+
+    <div class="items-form">
+      <div class="column-headings">
+        <span>Item Code</span>
+        <span>Item Name</span>
+        <span>Quantity</span>
+        <span>Unit Price (Rs.)</span>
+      </div>
+
+      <div class="item-row">
+        <input name="items[0][code]" aria-label="Item 1 code" placeholder="Item code">
+        <input name="items[0][name]" aria-label="Item 1 name" placeholder="Item name">
+        <input name="items[0][quantity]" type="number" min="1" max="1000000" step="1"
+               aria-label="Item 1 quantity" placeholder="Quantity">
+        <input name="items[0][unit_price]" type="number" min="0" max="1000000" step="0.01"
+               aria-label="Item 1 unit price" placeholder="Unit price">
+      </div>
+      <div class="item-row">
+        <input name="items[1][code]" aria-label="Item 2 code" placeholder="Item code">
+        <input name="items[1][name]" aria-label="Item 2 name" placeholder="Item name">
+        <input name="items[1][quantity]" type="number" min="1" max="1000000" step="1"
+               aria-label="Item 2 quantity" placeholder="Quantity">
+        <input name="items[1][unit_price]" type="number" min="0" max="1000000" step="0.01"
+               aria-label="Item 2 unit price" placeholder="Unit price">
+      </div>
+      <div class="item-row">
+        <input name="items[2][code]" aria-label="Item 3 code" placeholder="Item code">
+        <input name="items[2][name]" aria-label="Item 3 name" placeholder="Item name">
+        <input name="items[2][quantity]" type="number" min="1" max="1000000" step="1"
+               aria-label="Item 3 quantity" placeholder="Quantity">
+        <input name="items[2][unit_price]" type="number" min="0" max="1000000" step="0.01"
+               aria-label="Item 3 unit price" placeholder="Unit price">
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button type="submit">Submit</button>
+      <button type="reset">Clear</button>
+    </div>
+  </form>
+</main>
+</body>
+</html>
