@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hotel Reservation</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        .form-group { margin-bottom: 12px; display: flex; align-items: center; }
+        .form-group label { width: 130px; font-size: 15px; }
+        .form-group input[type="text"], 
+        .form-group input[type="date"], 
+        .form-group select { 
+            padding: 4px; width: 200px; font-size: 15px; 
+        }
+        .radio-group { display: flex; flex-direction: column; gap: 5px; }
+        .radio-group label { display: inline; width: auto; margin-left: 5px; }
+        
+        .activities-section { margin-top: 20px; }
+        .activities-header { display: flex; font-weight: bold; margin-bottom: 10px; }
+        .activities-header span:first-child { width: 130px; }
+        
+        .activity-row { display: flex; align-items: center; margin-bottom: 8px; }
+        .activity-row input[type="checkbox"] { margin-right: 5px; }
+        .activity-row label { width: 100px; display: inline-block; }
+        .activity-row input[type="number"] { padding: 3px; width: 200px; }
+        
+        .board-group { margin-top: 15px; display: flex; gap: 20px; align-items: center; }
+        
+        .btn { padding: 6px 15px; font-size: 15px; cursor: pointer; margin-top: 20px; float: right; margin-right: 100px; }
+    </style>
+</head>
+<body>
+
+    <form action="reserve.php" method="POST">
+        <div class="form-group">
+            <label>Customer name</label>
+            <input type="text" name="customer_name" value="Saman Ratnayake" required>
+        </div>
+        
+        <div class="form-group">
+            <label>Check-in date</label>
+            <input type="date" name="check_in" value="2021-01-21" required>
+            <label style="width: 120px; margin-left: 10px;">Check-out date</label>
+            <input type="date" name="check_out" value="2021-01-23" required>
+        </div>
+        
+        <div class="form-group">
+            <label>Hotel</label>
+            <select name="hotel">
+                <option value="Riverside hotel">River Side Hotel</option>
+                <option value="Lagoon view hotel">Lagoon View Hotel</option>
+                <option value="Nature Villa" selected>Nature Villa</option>
+                <option value="Beach Resort">Beach Resort</option>
+            </select>
+        </div>
+        
+        <div class="form-group" style="align-items: flex-start;">
+            <label>Room Type</label>
+            <div class="radio-group">
+                <div>
+                    <input type="radio" name="room_type" value="Standard Double" id="standard">
+                    <label for="standard">Standard Double</label>
+                </div>
+                <div>
+                    <input type="radio" name="room_type" value="Deluxe Twin Room" id="deluxe" checked>
+                    <label for="deluxe">Deluxe Twin Room</label>
+                </div>
+                <div>
+                    <input type="radio" name="room_type" value="Executive Suite" id="executive">
+                    <label for="executive">Executive Suite</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="activities-section">
+            <div class="activities-header">
+                <span>Activities</span>
+                <span>Number of hours</span>
+            </div>
+            
+            <div class="activity-row">
+                <input type="checkbox" name="spa_check" id="spa_check" checked>
+                <label for="spa_check">Spa</label>
+                <input type="number" name="spa_hours" value="2" min="0">
+            </div>
+            <div class="activity-row">
+                <input type="checkbox" name="cycling_check" id="cycling_check">
+                <label for="cycling_check">Cycling</label>
+                <input type="number" name="cycling_hours" value="" min="0">
+            </div>
+            <div class="activity-row">
+                <input type="checkbox" name="swimming_check" id="swimming_check" checked>
+                <label for="swimming_check">Swimming</label>
+                <input type="number" name="swimming_hours" value="1" min="0">
+            </div>
+            <div class="activity-row">
+                <input type="checkbox" name="gym_check" id="gym_check">
+                <label for="gym_check">Gym</label>
+                <input type="number" name="gym_hours" value="" min="0">
+            </div>
+        </div>
+
+        <div class="board-group">
+            <div>
+                <input type="radio" name="board_type" value="Half board" id="half_board">
+                <label for="half_board">Half board</label>
+            </div>
+            <div>
+                <input type="radio" name="board_type" value="Full board" id="full_board" checked>
+                <label for="full_board">Full board</label>
+            </div>
+        </div>
+
+        <button type="submit" class="btn">Reserve</button>
+        <div style="clear: both;"></div>
+    </form>
+
+</body>
+</html>
